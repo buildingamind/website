@@ -50,7 +50,9 @@ if (form) {
   const {q, year} = form.elements
   const status = document.querySelector('[role=status]')
   const groups = document.querySelectorAll('.bibliography section')
-  const params = new URLSearchParams(location.search)
+  // Local files can change the fragment without navigating away from the page.
+  const localFile = location.protocol === 'file:'
+  const params = new URLSearchParams(localFile ? location.hash.slice(1) : location.search)
   q.value = params.get('q') || ''
   year.value = params.get('year') || ''
   if (year.selectedIndex < 0) year.selectedIndex = 0
@@ -66,12 +68,14 @@ if (form) {
       group.hidden = !group.querySelector('li:not([hidden])')
     }
     status.textContent = count ? count+' publication'+(count === 1 ? '' : 's') : 'No matching publications. Try a different search or clear the filters.'
-    const url = new URL(location.href)
+    const query = new URLSearchParams()
     for (const field of [q,year]) {
-      if (field.value) url.searchParams.set(field.name,field.value)
-      else url.searchParams.delete(field.name)
+      if (field.value) query.set(field.name,field.value)
     }
-    history.replaceState(null,'',url)
+    const url = new URL(location.href)
+    if (localFile) url.hash = query.toString()
+    else url.search = query.toString()
+    if (url.href !== location.href) history.replaceState(null,'',url)
   }
   form.hidden = false
   form.addEventListener('submit',event=>event.preventDefault())

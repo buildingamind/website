@@ -1,7 +1,12 @@
 import {createServer} from 'node:http'
 import {createReadStream, statSync} from 'node:fs'
 import {join,extname} from 'node:path'
-import {out} from './build.mjs'
+import {fileURLToPath} from 'node:url'
+
+// Optional HTTP preview of the same static files that open directly in Finder.
+const out = fileURLToPath(new URL('.',import.meta.url))
+const pages = /^\/(?:digital-twins\/|research\/|team\/|publications\/)?(?:index\.html)?$/
+const assets = /^\/src\/(?:site\.(?:js|css)|(?:media|simulations|team)\/[\w-]+\.(?:png|jpg|webp|mp4)|fonts\/[\w-]+\/(?:[\w-]+\.ttf|OFL\.txt))$/
 
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.ttf':'font/ttf','.mp4':'video/mp4','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.txt':'text/plain'}
 const port = Number(process.env.PORT || 49627)
@@ -12,7 +17,7 @@ const server = createServer((req,res)=>{
   }
   const path = req.url.split('?')[0]
   if(!['localhost:'+port,'127.0.0.1:'+port].includes(req.headers.host) ||
-    !/^\/[a-zA-Z0-9_./-]*$/.test(path) || path.includes('..')) return fail(403)
+    !(pages.test(path) || assets.test(path))) return fail(403)
   const file = join(out,path,path.endsWith('/') ? 'index.html' : '')
   const info = statSync(file,{throwIfNoEntry:false})
   if (!info?.isFile()) return fail(404)

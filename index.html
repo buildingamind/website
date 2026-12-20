@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="description" content="Origins of intelligence in animals and machines. How do minds emerge?">
+    <title>Building a Mind</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./src/site.css">
+    <script defer src="./src/site.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <a class="brand" href="./index.html">Building a Mind</a>
+      <button hidden id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main"><a href="./digital-twins/index.html">Developmental Digital Twins</a>
+        <a href="./research/index.html">Research</a>
+        <a href="./team/index.html">Team</a>
+        <a href="./publications/index.html">Publications</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="opening">
+        <div class="wrap">
+          <p class="eyebrow">Origins of intelligence in animals and machines</p>
+          <div class="columns">
+            <h1>How do minds emerge?</h1>
+            <div class="lead">
+              <p>We use <strong>developmental digital twins</strong> to study how intelligence develops from interactions between brains, bodies, and environments.</p>
+              <p>By raising animals and artificial agents under matched developmental conditions, we can build embodied models of the origins of intelligence.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="primary" href="./digital-twins/index.html">Explore the approach →</a>
+            <a href="./research/index.html">Explore our findings →</a>
+          </div>
+        </div>
+        <figure class="diptych">
+          <div class="films" id="films">
+            <video muted loop playsinline preload="none" poster="./src/media/chicks.webp" src="./src/media/chicks.mp4" aria-label="Biological chicks huddling in a rearing chamber">
+            </video>
+            <video muted loop playsinline preload="none" poster="./src/media/agents.webp" src="./src/media/agents.mp4" aria-label="Artificial agents huddling in a simulated chamber">
+            </video>
+          </div>
+          <figcaption class="wrap"><span>Biological chicks</span><span>Artificial agents</span>
+            <button hidden aria-controls="films" id="motion">Play videos</button></figcaption>
+        </figure>
+      </section>
+      <section class="band">
+        <div class="wrap section">
+          <p class="eyebrow">The scientific problem</p>
+          <h2>What general principles guide learning across biological and artificial systems?</h2>
+          <div class="columns">
+            <p>Cognitive science has documented <em>when</em> abilities emerge, but we lack unified mechanistic models explaining <em>how</em> and <em>why</em> those abilities develop.</p>
+            <p>How do core abilities (e.g., object recognition, number, navigation, social behavior) develop? Understanding the origins of intelligence requires recreating the developmental process in simulation.</p>
+          </div>
+          <a class="text-link" href="./research/index.html">Read about the scientific questions →</a>
+        </div>
+      </section>
+      <section class="wrap section">
+        <p class="eyebrow">Our experimental paradigm</p>
+        <h2>Developmental digital twins</h2>
+        <p class="lead">A developmental digital twin is a runnable computational agent in which an artificial brain is embedded in an artificial body, then raised in an environment matched to that of a human infant or newborn animal.</p>
+        <div class="steps">
+          <article>
+            <img src="./src/media/record-chick.webp" loading="lazy" alt="NETT illustration of a chick observing a red object">
+            <strong>Record</strong>
+            <h3>Observe nature</h3>
+            <p>Control early experience and measure what newborn animals learn over time.</p>
+          </article>
+          <article>
+            <img src="./src/media/build-robo-chick.webp" loading="lazy" alt="NETT illustration of a robotic chick observing the same object">
+            <strong>Build</strong>
+            <h3>Build a digital twin</h3>
+            <p>Model the brain, body, and rearing environment in a virtual world.</p>
+          </article>
+          <article>
+            <svg class="graph" viewBox="0 0 360 360" role="img" aria-labelledby="gap-title gap-desc" xmlns="http://www.w3.org/2000/svg">
+              <title id="gap-title">Development gap, schematic adapted from NETT Figure 1B</title>
+              <desc id="gap-desc">Illustrative performance across days. The dashed model trajectory rises past the solid animal trajectory. Shading marks the difference between them.</desc>
+              <text x="18" y="30" font-size="21">Development gap</text>
+              <text x="18" y="55">Performance (%)</text>
+              <path stroke="var(--grid)" d="M50 77H277 M50 120H277 M50 163H277 M50 206H277 M50 249H277 M50 292H277"/>
+              <path fill="none" stroke="currentColor" d="M50 77V292H280"/>
+              <g text-anchor="end">
+                <text x="42" y="82">100</text><text x="42" y="125">80</text>
+                <text x="42" y="168">60</text><text x="42" y="211">40</text>
+                <text x="42" y="254">20</text><text x="42" y="297">0</text>
+              </g>
+              <g text-anchor="middle">
+                <text x="58" y="312">1</text><text x="90" y="312">3</text>
+                <text x="122" y="312">5</text><text x="154" y="312">7</text>
+                <text x="186" y="312">9</text><text x="218" y="312">11</text>
+                <text x="250" y="312">13</text>
+                <text x="180" y="342">Day · NETT Fig. 1B schematic</text>
+              </g>
+              <path fill="var(--tonal)" d="M58 124 74 137 90 122 106 139 122 137 138 131 154 139 170 109 186 132 202 126 218 145 234 140 250 132 266 131 266 89 250 98 234 116 218 126 202 120 186 137 170 153 154 143 138 155 122 158 106 173 90 173 74 176 58 183Z"/>
+              <g fill="none" stroke-width="3" stroke-linejoin="round">
+                <path stroke="var(--accent)" d="M58 124 74 137 90 122 106 139 122 137 138 131 154 139 170 109 186 132 202 126 218 145 234 140 250 132 266 131"/>
+                <path stroke="var(--model)" stroke-dasharray="7 3" d="M58 183 74 176 90 173 106 173 122 158 138 155 154 143 170 153 186 137 202 120 218 126 234 116 250 98 266 89"/>
+              </g>
+              <text x="280" y="136" fill="var(--accent)">Animal</text>
+              <text x="280" y="94" fill="var(--model)">Model</text>
+            </svg>
+            <strong>Compare</strong>
+            <h3>Compare biological and artificial agents</h3>
+            <p>Compare development across biological and artificial agents. Dissect developmentally aligned agents to discover causal factors.</p>
+          </article>
+        </div>
+        <a class="text-link" href="./digital-twins/index.html">How digital twin experiments work →</a>
+      </section>
+      <section class="wrap section perspective">
+        <div class="columns">
+          <div>
+            <p class="eyebrow">Our scientific perspective</p>
+            <h2>Intelligence is made by a developing system.</h2>
+            <p>Intelligence emerges through interactions between brains, bodies, and environments. Brains shape how agents learn from experience. Bodies shape what agents sense, what they can do, and what they need. Environments provide the structure from which agents learn.</p>
+            <p>Through a continuous lifetime of interactions, these systems develop representations, behaviors, and abilities adapted to their worlds.</p>
+            <p>By studying development across human infants, newborn animals, and artificial agents, we seek general principles that explain how remarkably different forms of intelligence emerge.</p>
+          </div>
+          <figure class="system">
+            <div>Brain<small>Learning and adaptation</small>
+            </div>
+            <div class="signals"><span>Motor signals ↓</span><span>↑ Sensory signals</span>
+            </div>
+            <div>Body<small>Physical form, sensing, acting and needs</small>
+            </div>
+            <div class="signals"><span>Action ↓</span><span>↑ Sensory input</span>
+            </div>
+            <div>Environment<small>Structured experience in a changing world</small>
+            </div>
+            <figcaption>Continuous sensorimotor feedback</figcaption>
+          </figure>
+        </div>
+        <!-- Future full-width biological / artificial pairs, grouped by human, chick, fish. -->
+        <a class="text-link" href="./research/index.html">Explore our research →</a>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap directory">
+        <div><a class="brand" href="./index.html">Building a Mind</a>
+          <p>Indiana University Bloomington<br>Informatics · Cognitive Science · Neuroscience</p>
+        </div>
+        <nav aria-label="Explore"><strong>Explore</strong>
+          <a href="./digital-twins/index.html">Developmental Digital Twins</a>
+          <a href="./research/index.html">Research</a>
+          <a href="./team/index.html">Team</a>
+          <a href="./publications/index.html">Publications</a>
+        </nav>
+        <div><strong>Connect</strong>
+          <a href="https://github.com/buildingamind">GitHub ↗</a>
+          <a href="./team/index.html#directors">Contact →</a>
+        </div>
+      </div>
+      <div class="wrap top"><a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

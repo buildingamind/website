@@ -1,39 +1,33 @@
 # Building a Mind
 
-Five static pages for private lab review. Nothing here deploys the site. The preview includes unpublished science and must stay local.
+**In Finder, open the website folder and double-click `index.html`.** Use the links on the page to visit the rest of the site. If your Mac opens an editor, right-click the file and choose Open With → Google Chrome or Safari.
 
-## Run locally
+The website runs directly from this folder. No installation, Terminal commands, build step or separate handoff folder are required. Keep the entire folder together when copying it to another computer. The site works offline. Links to papers, GitHub and other websites require internet access.
 
-Use Node.js 22+ and FFmpeg with libx264 and libwebp. Run commands in this directory. No npm install is needed for the website.
+## Editing the site
 
-```sh
-node preview.mjs
-```
+Open the relevant file in a text editor, save your changes and refresh the browser.
 
-Open [the local preview](http://127.0.0.1:49627/). Stop it with Control-C. Set PORT to change the port. The server binds to the loopback interface and supports byte-range requests for the films.
+| Page | File |
+| --- | --- |
+| Home | `index.html` |
+| Developmental Digital Twins | `digital-twins/index.html` |
+| Research | `research/index.html` |
+| Team | `team/index.html` |
+| Publications | `publications/index.html` |
 
-The build reads the external package at `~/Downloads/Building_a_Mind_Codex_Handoff`. Set BAM_HANDOFF to its absolute path if it moves. Keep it outside Git. For content edits, point BAM_HANDOFF at a separate private working copy so the approved originals remain intact.
+- Shared styling lives in `src/site.css`. Menu, video and search behavior lives in `src/site.js`. Each page contains its own header and footer so navigation works even with JavaScript disabled.
+- Edit team names and roles in the Team page. Replace photos in `src/team/` using the existing names, or update the image paths. The current portraits come from the [lab directory](https://www.buildingamind.com/team).
+- Add each publication as a list item under its year. Use one link around the citation for an available PDF. For a new year, add the section and a matching option in the year selector. Check related links on Research and Digital Twins.
+- Images, posters and silent videos live in `src/media/`. Home and Research share the full chicks and agents clips. Keep the font licenses with the fonts in `src/fonts/`.
+- The linked Digital Twins captures in `src/simulations/` come from the 2025 ICDL presentation, slide 73, and the 2026 Digital Twins presentation, slide 17. The overhead image has three smaller display versions and a full-size view. The illustrative NETT graph appears inline on Home and Digital Twins. Edit both copies together.
 
-Run `node build.mjs` after edits and refresh the browser. Output goes to `building-a-mind-review` inside the system temporary directory. The build prints the path. The server reads that folder directly. The OS can clear it at any time. It is a reusable review folder and can contain previously generated files, so never distribute it. Use a fresh output folder and a new allowlist of cleared files for any future release.
+## Review and publishing
 
-## Editing
+This is a review version. Keep original slides, source archives, private review copies and unpublished study material outside this folder. The spatial cognition section retains the research question. The unpublished ant findings and figures remain in the separate private review copy.
 
-- Shared routes, metadata, header, footer and directories live in build.mjs. Page content is in src/home.html, src/ddt.html and src/research.html. Shared styles and behavior live in src/site.css and src/site.js.
-- Edit the external data/team_source.json roster. The directors have email addresses. The seven portraits come from the [current lab directory](https://www.buildingamind.com/team). Store approved portraits in src/team as lowercase hyphenated WebP files such as justin-wood.webp. Check the 4:5 framing on phone and desktop.
-- Edit the external data/publications.json array. Retain the original citation, links and pdf_url for each entry, with a parenthesized year. Leave pdf_url empty if no PDF exists. Publication groups sort by year and preserve record order within each year. Research references use {{paper:lowercase title}}. The build checks that each matches exactly one record with a PDF.
-- The unpublished spatial findings are read from the approved external research prototype for this preview only. Before release, obtain author approval or remove the ant gallery image, study import, unpublished paragraphs and two figures. Retain the navigation question and introductory spatial paragraph.
-- media.mjs stages only referenced media plus licensed fonts. Replace the external assets/home/biological-cuddling-source.mp4 and the complete agents.mp4, along with chicks.webp and agents.webp, to change both hero and Research playback. Verify full durations, aspect ratios, color, poster framing and silent playback. Update the encoder settings for new source formats.
-- The three full-resolution simulation captures on Digital Twins are locally encoded WebPs in src/simulations. Virtual rearing and artificial experience use the two captures from slide 73 of the 2025 ICDL presentation (image12 and image144). The overhead view uses the embedded poster from slide 17 of the 2026 Digital Twins presentation (image109). Keep the full frames available through the image links and keep the source decks outside Git.
-- Edit src/graph.svg once for both schematic plots. The reciprocal system diagram is semantic HTML in src/home.html. Preserve the distinction between schematic and measured trajectories. Empirical figures link to their original full-size images.
-- For the next homepage review, keep the scientific question on the tonal text band until an image is approved. The comment inside the perspective section marks the future full-width grid just above the research link. Place biological human infant, chick and fish images across the top and their respective artificial counterparts below. Stack complete pairs on phones. Confirm provenance and captions for all six.
+Before public release, review media permissions, paper links, legacy routes and the noindex setting with the lab. For static hosting, the five HTML files and the entire `src/` directory form the website. No server-side application is required.
 
-## Browser tests
+## Optional developer checks
 
-With the server running and Chrome installed, run `node qa.cjs` with Playwright available in Node's module path. For a separate test installation outside the repository, use the following commands.
-
-```sh
-npm install --prefix "$TMPDIR/bam-test-tools" playwright
-NODE_PATH="$TMPDIR/bam-test-tools/node_modules" node qa.cjs
-```
-
-Full-page screenshots go to building-a-mind-screenshots in the temporary directory, or set BAM_SHOTS to a private location outside Git. Update the roster and citation count assertions only after approving changes to the snapshot.
+The optional `preview.mjs` and `qa.cjs` utilities are separate from the website. With Node.js and Playwright available and Chrome installed, `node qa.cjs` tests navigation and media directly from disk. Screenshots go to the system temporary directory by default. To check HTTP behavior, run `node preview.mjs` and set BAM_BASE to the printed address with a trailing slash when running the tests.

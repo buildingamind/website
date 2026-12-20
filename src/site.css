@@ -1,7 +1,7 @@
-@font-face{font-family:Lora;src:url(/fonts/lora/Lora_400Regular.ttf);font-display:swap}
-@font-face{font-family:Plex;src:url(/fonts/ibm-plex-sans/IBMPlexSans_400Regular.ttf);font-display:swap}
-@font-face{font-family:Plex;src:url(/fonts/ibm-plex-sans/IBMPlexSans_400Regular_Italic.ttf);font-style:italic;font-display:swap}
-@font-face{font-family:Plex;src:url(/fonts/ibm-plex-sans/IBMPlexSans_700Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Lora;src:url(./fonts/lora/Lora_400Regular.ttf);font-display:swap}
+@font-face{font-family:Plex;src:url(./fonts/ibm-plex-sans/IBMPlexSans_400Regular.ttf);font-display:swap}
+@font-face{font-family:Plex;src:url(./fonts/ibm-plex-sans/IBMPlexSans_400Regular_Italic.ttf);font-style:italic;font-display:swap}
+@font-face{font-family:Plex;src:url(./fonts/ibm-plex-sans/IBMPlexSans_700Bold.ttf);font-weight:700;font-display:swap}
 :root {
   --canvas:#f6f8fa; --tonal:#dde5ed; --ink:#1d2c39; --muted:#475c70;
   --accent:#2d5795; --hover:#214579; --grid:#d9e1e8; --model:#a24d43;
@@ -136,25 +136,28 @@ dt,.sensorium-modules b {font-weight:bold;display:block}
 .research-link {row-gap:0}
 .hero-gallery {gap:1.25rem;align-items:stretch}
 .hero-gallery img {aspect-ratio:4/3;object-fit:cover}
+.hero-gallery figure:last-child {grid-column:1/-1}
+.hero-gallery figure:last-child img {aspect-ratio:2/1}
+.research-item.text-only {grid-template-areas:"title body";grid-template-rows:auto}
+.text-only .copy {grid-area:body;align-self:start}
 .research-item {display:grid;grid-template-columns:1fr 1fr;gap:1rem var(--gap);grid-template-areas:"title media" "body media";grid-template-rows:auto 1fr}
 .reverse {grid-template-areas:"media title" "media body"}
 .purpose {grid-area:title}
 .copy {grid-area:body}
-.research-item>:last-child {grid-area:media;align-self:center}
+.research-item>:is(figure,.visual-stack) {grid-area:media;align-self:center}
 .research-group .research-item:first-child {border:0}
 .question,.group-question {color:var(--muted)}
 .publications {margin-top:2rem;font-size:1rem}
 .publications a {display:block;margin-top:1rem}
 .publications small {margin-top:.25rem}
-.visual-stack,.split-visual,.view-stack,.ant-visual {display:grid;gap:1.5rem}
+.visual-stack,.split-visual,.view-stack {display:grid;gap:1.5rem}
 .object-main {display:grid;grid-template-columns:4fr 1fr;align-items:center;gap:1rem}
 .view-stack {gap:.5rem}
 .view-stack img {object-fit:contain;aspect-ratio:1}
-.surface,.numeric-dots,.ant-visual {width:min(100%,24rem);margin:auto}
+.surface,.numeric-dots {width:min(100%,24rem);margin:auto}
 .enlarge {display:block;cursor:zoom-in}
 .video-pair video {aspect-ratio:1.5;object-fit:contain;background:var(--matte)}
 .paper-image img,.evidence-plot img {background:white}
-.ant-visual {gap:.5rem}
 
 /* Directory and bibliography */
 .people {padding-block:calc(var(--space) * .72)}
@@ -182,7 +185,9 @@ input,select {display:block;width:100%;padding:.6rem;border:1px solid var(--mute
 @media(max-width:66rem) {
   .hero-inner {grid-template-columns:1fr}
   .hero-copy,.hero-gallery {max-width:48rem}
-  .hero-gallery {grid-template-columns:repeat(4,1fr);max-width:none}
+  .hero-gallery {grid-template-columns:repeat(3,1fr);max-width:none}
+  .hero-gallery figure:last-child {grid-column:auto}
+  .hero-gallery figure:last-child img {aspect-ratio:4/3}
   .steps {--gap:1.5rem}
   .directory {grid-template-columns:1.2fr 1fr .55fr}
 }
@@ -212,7 +217,7 @@ input,select {display:block;width:100%;padding:.6rem;border:1px solid var(--mute
   .fish {grid-area:auto;margin-top:1rem}
   .research-item,.reverse {grid-template-columns:1fr;grid-template-areas:"title" "media" "body";gap:1.75rem;grid-template-rows:auto}
   .research-item>:last-child,.evidence-plot,.gap-figure {justify-self:center;width:min(100%,38rem)}
-  .research-item>.ant-visual {max-width:24rem}
+  .research-item.text-only {grid-template-areas:"title" "body"}
   .gap-figure {max-width:28rem}
   .top {justify-content:flex-start}
   .directory {grid-template-columns:1.4fr 1fr}
@@ -228,6 +233,7 @@ input,select {display:block;width:100%;padding:.6rem;border:1px solid var(--mute
   .steps strong {margin-top:1rem}
   .directory nav {margin-block:1.5rem}
   .hero-gallery {grid-template-columns:1fr 1fr;gap:1rem}
+  .hero-gallery figure:last-child {grid-column:1/-1}
   .world-caption,.world-caption small,.workflow,.workflow-connector {font-size:.9375rem}
   .workflow-cell h3 {font-size:1.125rem}
   .workflow-row,.workflow-arrows,.workflow-head {column-gap:1rem}

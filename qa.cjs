@@ -1,9 +1,12 @@
-// Run with Playwright installed and the local review server running.
+// Test the files directly by default. BAM_BASE optionally targets a local HTTP preview.
 const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
 const { join } = require('node:path')
 const { tmpdir } = require('node:os')
-const base = 'http://127.0.0.1:'+(process.env.PORT || 49627)
+const {pathToFileURL, fileURLToPath} = require('node:url')
+const {existsSync} = require('node:fs')
+const base = process.env.BAM_BASE || pathToFileURL(__dirname + '/').href
+const pageURL = route => new URL(route.slice(1)+'index.html',base).href
 const screenshots = process.env.BAM_SHOTS || join(tmpdir(), 'building-a-mind-screenshots')
 const routes = ['/','/digital-twins/','/research/','/team/','/publications/']
 
@@ -16,7 +19,13 @@ async function check(browser) {
   p.on('response',r=>{if(r.status()>=400) errors.push(r.url())})
   p.on('console',m=>{if(m.type()==='error') errors.push(m.text())})
   for (const route of routes) {
-    await p.goto(base+route)
+    if(route==='/') await p.goto(pageURL(route))
+    else {
+      await p.setViewportSize({width:1440,height:900})
+      const link = p.locator('#nav a[href$="'+route.slice(1)+'index.html"]')
+      await link.click()
+      await p.waitForURL(pageURL(route))
+    }
     await p.evaluate(async()=>{
       await document.fonts.ready
       await Promise.all([...document.images].map(img=>{img.loading='eager';return img.decode()}))
@@ -45,7 +54,7 @@ async function check(browser) {
       assert.deepEqual(frames,[[1920,1080],[1330,946],[1330,1184]])
     }
     assert(await p.evaluate(()=>document.fonts.check('16px Plex') && document.fonts.check('36px Lora')))
-    anchors[route]=await p.locator('[id]').evaluateAll(els=>els.map(el=>el.id))
+    anchors[pageURL(route)]=await p.locator('[id]').evaluateAll(els=>els.map(el=>el.id))
     for(const url of await p.locator('a').evaluateAll(els=>els.map(el=>el.href))) if(url.startsWith(base)) links.add(url)
     for (const width of [1440,1024,768,390,320]) {
       await p.setViewportSize({width,height:900})
@@ -81,9 +90,15 @@ async function check(browser) {
     }
   }
   for (const link of links) {
-    const {pathname,hash}=new URL(link)
-    if(pathname.startsWith("/media/")) {assert((await p.request.head(link)).ok());continue}
-    assert(anchors[pathname] && (!hash || anchors[pathname].includes(hash.slice(1))),link)
+    const url = new URL(link)
+    const hash = url.hash
+    url.hash = ''
+    if (url.href.startsWith(new URL('src/',base).href)) {
+      if (url.protocol==='file:') assert(existsSync(fileURLToPath(url)),link)
+      else assert((await p.request.head(link)).ok(),link)
+      continue
+    }
+    assert(anchors[url.href] && (!hash || anchors[url.href].includes(hash.slice(1))),link)
   }
   console.log(links.size,'internal destinations')
   const pdfs = await p.locator('li a').evaluateAll(els=>els.map(el=>el.href))
@@ -102,14 +117,16 @@ async function check(browser) {
   await p.click('button[type=reset]')
   await p.waitForFunction(()=>document.querySelector('p[role=status]').textContent.startsWith('65'))
   await p.emulateMedia({reducedMotion:'no-preference'})
-  await p.goto(base)
+  await p.setViewportSize({width:1440,height:900})
+  await p.locator('header .brand').click()
+  await p.waitForURL(pageURL('/'))
   await p.waitForFunction(()=>[...document.querySelectorAll('video')].every(el=>el.currentTime>0))
   console.log('hero durations',await p.locator('video').evaluateAll(els=>els.map(el=>el.duration)))
   await p.addInitScript(()=>{HTMLMediaElement.prototype.play=()=>Promise.reject(new Error('blocked'))})
   await p.reload()
   assert.equal(await p.locator('#motion').innerText(),'Play videos')
   const basic = await browser.newPage({javaScriptEnabled:false})
-  await basic.goto(base+'/publications/')
+  await basic.goto(pageURL('/publications/'))
   assert.equal(await basic.locator('li:visible').count(),65)
   assert.deepEqual(errors,[])
   console.log('Passed. Screenshots:',screenshots)
